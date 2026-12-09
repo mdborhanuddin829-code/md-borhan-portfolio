@@ -118,11 +118,6 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
                 {project.demo.label} <ArrowUpRight /> <span className="sr-only">(opens in a new tab)</span>
               </a>
             )}
-            {project.demo && (
-              <a className="btn btn--sm" href={project.demo.url} target="_blank" rel="noopener noreferrer">
-                {project.demo.label} <ArrowUpRight /> <span className="sr-only">(opens in a new tab)</span>
-              </a>
-            )}
           </div>
           {project.note && <p className="modal__note dim">{project.note}</p>}
         </div>
