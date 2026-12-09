@@ -10,6 +10,8 @@ export function ProjectArt({ slug }: { slug: string }) {
       return <BinRings />;
     case 'fresh-rotten-detection':
       return <TileScan />;
+    case 'cert-registry':
+      return <ChainBlocks />;
     default:
       return <PipelineBars />;
   }
@@ -74,6 +76,40 @@ function TileScan() {
       <rect x="0" y="0" width="480" height="4" fill="var(--accent)">
         <animate attributeName="y" values="0;296;0" dur="5s" repeatCount="indefinite" />
       </rect>
+    </svg>
+  );
+}
+
+function ChainBlocks() {
+  // Four linked blocks, each holding a hash-like grid. The last one is highlighted as the verified record.
+  const blocks = [0, 1, 2, 3];
+  return (
+    <svg className="art" viewBox="0 0 640 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      {blocks.map((b) => {
+        const x = 30 + b * 152;
+        const hot = b === 3;
+        return (
+          <g key={b}>
+            {b < 3 && <line x1={x + 112} y1="120" x2={x + 152} y2="120" stroke="var(--dim)" strokeWidth="2" strokeDasharray="4 5" />}
+            <rect x={x} y="70" width="112" height="100" rx="12" fill="var(--surface-2)" stroke={hot ? 'var(--accent)' : 'var(--line-2)'} strokeWidth={hot ? 2 : 1.5} />
+            {Array.from({ length: 12 }, (_, i) => (
+              <rect
+                key={i}
+                x={x + 14 + (i % 4) * 22}
+                y={84 + Math.floor(i / 4) * 22}
+                width="14"
+                height="14"
+                rx="3"
+                fill={hot && i % 3 === 0 ? 'var(--accent)' : 'var(--line-2)'}
+                opacity={hot ? 0.95 : 0.6}
+              />
+            ))}
+          </g>
+        );
+      })}
+      <text x="30" y="210" fontFamily="var(--font-mono)" fontSize="12" letterSpacing="2" fill="var(--dim)">
+        SHA-256 · RECORDED ON-CHAIN
+      </text>
     </svg>
   );
 }
