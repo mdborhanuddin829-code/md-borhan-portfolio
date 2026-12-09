@@ -75,7 +75,7 @@ export function Projects() {
             </Reveal>
             <Reveal delay={0.05}>
               <h2 id="work-title" className="h2">
-                Four projects, four shapes.
+                Five projects, five shapes.
               </h2>
             </Reveal>
           </div>
